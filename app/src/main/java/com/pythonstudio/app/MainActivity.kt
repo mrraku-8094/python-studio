@@ -31,6 +31,9 @@ class MainActivity : Activity() {
     private val panelBg = Color.rgb(37, 37, 38)
     private val accent = Color.rgb(0, 122, 204)
     private val foreground = Color.rgb(220, 220, 220)
+    private val prefs by lazy {
+        getSharedPreferences("python_studio", MODE_PRIVATE)
+    }
 
 
 
@@ -58,7 +61,7 @@ class MainActivity : Activity() {
         return TextView(this).apply {
             this.text = text
             textSize = 12f
-            setTextColor(foreground)
+            setTextColor(this@MainActivity.foreground)
             gravity = Gravity.CENTER
             setPadding(10, 10, 10, 10)
             setBackgroundColor(panelBg)
